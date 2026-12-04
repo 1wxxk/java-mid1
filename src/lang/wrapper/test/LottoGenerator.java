@@ -14,6 +14,7 @@ public class LottoGenerator {
         while (count < 6) {
             //1-45 숫자 생성
             int number = random.nextInt(45) + 1;
+            //중복이 아닌 경우에만 배열에 추가
             if (isUnique(number)) {
                 lottoNumbers[count] = number;
                 count++;
@@ -22,6 +23,7 @@ public class LottoGenerator {
         return lottoNumbers;
     }
 
+    // 이미 생성된 번호와 중복되는지 검사
     private boolean isUnique(int number) {
         for (int i = 0; i < count; i++) {
             if (lottoNumbers[i] == number) {
